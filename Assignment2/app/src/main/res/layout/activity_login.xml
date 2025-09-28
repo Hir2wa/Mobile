@@ -80,14 +80,5 @@
         android:layout_marginBottom="16dp"
         style="@style/Widget.Material3.Button.OutlinedButton" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Demo Credentials:\nEmail: alainfabricehirwa@gmail.com\nPassword: password@test.com\n\nOr Email: demo@example.com\nPassword: demo123"
-        android:textSize="12sp"
-        android:textColor="@color/black"
-        android:gravity="center"
-        android:background="@drawable/demo_credentials_bg"
-        android:padding="12dp" />
 
 </LinearLayout>

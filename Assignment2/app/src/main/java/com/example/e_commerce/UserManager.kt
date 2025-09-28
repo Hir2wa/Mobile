@@ -6,25 +6,6 @@ object UserManager {
     private var nextUserId = 1
 
     init {
-        addUser(User(
-            id = nextUserId++,
-            firstName = "Alain",
-            lastName = "Hirwa",
-            email = "alainfabricehirwa@gmail.com",
-            password = "password@test.com",
-            phone = "+1234567890",
-            gender = "Male"
-        ))
-        
-        addUser(User(
-            id = nextUserId++,
-            firstName = "Demo",
-            lastName = "User",
-            email = "demo@example.com",
-            password = "demo123",
-            phone = "+0987654321",
-            gender = "Female"
-        ))
     }
 
     fun addUser(user: User): Boolean {
