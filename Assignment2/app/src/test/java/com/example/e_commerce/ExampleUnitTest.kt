@@ -1,4 +1,4 @@
-package com.example.assignment2
+package com.example.e_commerce
 
 import org.junit.Test
 
