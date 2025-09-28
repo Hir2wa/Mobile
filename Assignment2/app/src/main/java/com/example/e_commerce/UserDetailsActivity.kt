@@ -56,7 +56,6 @@ class UserDetailsActivity : AppCompatActivity() {
     private fun setupClickListeners() {
         btnEditProfile.setOnClickListener {
             Toast.makeText(this, "Edit Profile clicked", Toast.LENGTH_SHORT).show()
-            // Navigate back to Sign-Up for editing
             startActivity(Intent(this, SignUpActivity::class.java))
         }
         
@@ -64,10 +63,8 @@ class UserDetailsActivity : AppCompatActivity() {
             val currentUser = UserManager.getCurrentUser()
             Toast.makeText(this, "Logging out ${currentUser?.firstName ?: "User"}...", Toast.LENGTH_SHORT).show()
             
-            // Logout from UserManager
             UserManager.logout()
             
-            // Navigate back to Login
             val intent = Intent(this, LoginActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK
             startActivity(intent)
@@ -129,7 +126,6 @@ class UserDetailsActivity : AppCompatActivity() {
             tvUserInfo.text = "No user data available"
         }
         
-        // Simulate loading progress
         progressBar.progress = 0
         Thread {
             for (i in 0..100) {

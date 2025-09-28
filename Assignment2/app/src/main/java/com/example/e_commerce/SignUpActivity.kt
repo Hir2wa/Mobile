@@ -132,7 +132,6 @@ class SignUpActivity : AppCompatActivity() {
         val phone = etPhone.text.toString().trim()
         val gender = if (rbMale.isChecked) "Male" else "Female"
         
-        // Create new user
         val newUser = User(
             id = UserManager.getNextUserId(),
             firstName = firstName,
@@ -143,13 +142,11 @@ class SignUpActivity : AppCompatActivity() {
             gender = gender
         )
         
-        // Add user to collection
         val success = UserManager.addUser(newUser)
         
         if (success) {
             Toast.makeText(this, "Sign up successful! Welcome $firstName $lastName", Toast.LENGTH_LONG).show()
             
-            // Set as current user and navigate to User Details screen
             UserManager.authenticateUser(email, password)
             startActivity(Intent(this, UserDetailsActivity::class.java))
             finish()

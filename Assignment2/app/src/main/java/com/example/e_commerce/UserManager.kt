@@ -6,7 +6,6 @@ object UserManager {
     private var nextUserId = 1
 
     init {
-        // Add some demo users
         addUser(User(
             id = nextUserId++,
             firstName = "Alain",
@@ -29,7 +28,6 @@ object UserManager {
     }
 
     fun addUser(user: User): Boolean {
-        // Check if email already exists
         if (users.any { it.email == user.email }) {
             return false
         }

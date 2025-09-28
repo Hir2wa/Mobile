@@ -8,7 +8,6 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
-        // Start with login screen
         startActivity(Intent(this, LoginActivity::class.java))
         finish()
     }

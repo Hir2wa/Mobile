@@ -73,7 +73,6 @@ class LoginActivity : AppCompatActivity() {
         val email = etEmail.text.toString().trim()
         val password = etPassword.text.toString().trim()
         
-        // Use collection-based authentication
         val user = UserManager.authenticateUser(email, password)
         
         if (user != null) {
