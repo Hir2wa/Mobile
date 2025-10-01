@@ -30,65 +30,65 @@ class User {
     }
     
     // Getter methods
-    public fun getId(): Int {
+    fun getId(): Int {
         return id
     }
     
-    public fun getFirstName(): String {
+    fun getFirstName(): String {
         return firstName
     }
     
-    public fun getLastName(): String {
+    fun getLastName(): String {
         return lastName
     }
     
-    public fun getEmail(): String {
+    fun getEmail(): String {
         return email
     }
     
-    public fun getPassword(): String {
+    fun getPassword(): String {
         return password
     }
     
-    public fun getPhone(): String {
+    fun getPhone(): String {
         return phone
     }
     
-    public fun getGender(): String {
+    fun getGender(): String {
         return gender
     }
     
     // Setter methods
-    public fun setId(id: Int) {
+    fun setId(id: Int) {
         this.id = id
     }
     
-    public fun setFirstName(firstName: String) {
+    fun setFirstName(firstName: String) {
         this.firstName = firstName
     }
     
-    public fun setLastName(lastName: String) {
+    fun setLastName(lastName: String) {
         this.lastName = lastName
     }
     
-    public fun setEmail(email: String) {
+    fun setEmail(email: String) {
         this.email = email
     }
     
-    public fun setPassword(password: String) {
+    fun setPassword(password: String) {
         this.password = password
     }
     
-    public fun setPhone(phone: String) {
+    fun setPhone(phone: String) {
         this.phone = phone
     }
     
-    public fun setGender(gender: String) {
+    fun setGender(gender: String) {
         this.gender = gender
     }
     
     // Utility methods
-    public fun setUserData(
+    fun setUserData(
         id: Int,
         firstName: String,
         lastName: String,
@@ -106,25 +106,25 @@ class User {
         this.gender = gender
     }
     
-    public fun getFullName(): String {
+    fun getFullName(): String {
         return "$firstName $lastName"
     }
     
-    public fun isValidEmail(): Boolean {
+    fun isValidEmail(): Boolean {
         return email.contains("@") && email.contains(".")
     }
     
-    public fun isValidPassword(): Boolean {
+    fun isValidPassword(): Boolean {
         return password.length >= 6
     }
     
-    public fun updateProfile(newFirstName: String, newLastName: String, newPhone: String) {
+    fun updateProfile(newFirstName: String, newLastName: String, newPhone: String) {
         this.firstName = newFirstName
         this.lastName = newLastName
         this.phone = newPhone
     }
     
-    public fun changePassword(newPassword: String) {
+    fun changePassword(newPassword: String) {
         this.password = newPassword
     }
     
@@ -143,8 +143,8 @@ class User {
         if (this === other) return true
         if (other == null || javaClass != other.javaClass) return false
         
-        val user = other as User
-        return id == user.id && email == user.email
+        other as User
+        return id == other.id && email == other.email
     }
     
     override fun hashCode(): Int {
