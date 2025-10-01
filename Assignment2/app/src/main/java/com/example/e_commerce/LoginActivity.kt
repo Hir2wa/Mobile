@@ -1,11 +1,13 @@
 package com.example.e_commerce
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.textfield.TextInputEditText
+import android.widget.TextView
 
 class LoginActivity : AppCompatActivity() {
     
@@ -13,6 +15,7 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var etPassword: TextInputEditText
     private lateinit var btnLogin: MaterialButton
     private lateinit var btnSignUp: MaterialButton
+    private lateinit var tvWebsiteLink: TextView
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,12 +24,15 @@ class LoginActivity : AppCompatActivity() {
         initViews()
         setupClickListeners()
     }
+
+
     
     private fun initViews() {
         etEmail = findViewById(R.id.etEmail)
         etPassword = findViewById(R.id.etPassword)
         btnLogin = findViewById(R.id.btnLogin)
         btnSignUp = findViewById(R.id.btnSignUp)
+        tvWebsiteLink = findViewById(R.id.tvWebsiteLink)
     }
     
     private fun setupClickListeners() {
@@ -39,6 +45,10 @@ class LoginActivity : AppCompatActivity() {
         btnSignUp.setOnClickListener {
             Toast.makeText(this, "Navigating to Sign-Up", Toast.LENGTH_SHORT).show()
             startActivity(Intent(this, SignUpActivity::class.java))
+        }
+        
+        tvWebsiteLink.setOnClickListener {
+            openWebsite()
         }
     }
     
@@ -81,6 +91,15 @@ class LoginActivity : AppCompatActivity() {
             finish()
         } else {
             Toast.makeText(this, "Invalid credentials. Please check your email and password.", Toast.LENGTH_LONG).show()
+        }
+    }
+    
+    private fun openWebsite() {
+        try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://acuca.ca.rw"))
+            startActivity(intent)
+        } catch (e: Exception) {
+            Toast.makeText(this, "Cannot open website", Toast.LENGTH_SHORT).show()
         }
     }
 }
