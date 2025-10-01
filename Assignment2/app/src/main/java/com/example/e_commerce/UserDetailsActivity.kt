@@ -147,6 +147,9 @@ class UserDetailsActivity : AppCompatActivity() {
                 Email: ${currentUser.email}
                 Password: ${currentUser.password}
                 ID: ${currentUser.id}
+                
+                User toString():
+                ${currentUser.toString()}
             """.trimIndent()
             
             Toast.makeText(this, credentials, Toast.LENGTH_LONG).show()
@@ -172,12 +175,13 @@ class UserDetailsActivity : AppCompatActivity() {
     private fun updateUserProfile() {
         val currentUser = UserManager.getCurrentUser()
         if (currentUser != null) {
-            val updatedUser = currentUser.copy(
-                firstName = currentUser.firstName + " (Updated)",
-                phone = "+1234567890"
+            currentUser.updateProfile(
+                newFirstName = currentUser.firstName + " (Updated)",
+                newLastName = currentUser.lastName,
+                newPhone = "+1234567890"
             )
             
-            val success = UserManager.updateUser(updatedUser)
+            val success = UserManager.updateUser(currentUser)
             if (success) {
                 Toast.makeText(this, "Profile updated successfully!", Toast.LENGTH_SHORT).show()
                 loadUserData()

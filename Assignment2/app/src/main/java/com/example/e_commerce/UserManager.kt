@@ -26,7 +26,8 @@ object UserManager {
         phone: String,
         gender: String
     ): User {
-        return User.create(
+        val user = User()
+        user.setUserData(
             id = getNextUserId(),
             firstName = firstName,
             lastName = lastName,
@@ -35,6 +36,7 @@ object UserManager {
             phone = phone,
             gender = gender
         )
+        return user
     }
 
     fun authenticateUser(email: String, password: String): User? {
