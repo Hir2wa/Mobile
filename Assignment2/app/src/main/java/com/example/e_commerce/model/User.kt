@@ -1,13 +1,13 @@
 package com.example.e_commerce.model
 
 class User {
-    var id: Int = 0
-    var firstName: String = ""
-    var lastName: String = ""
-    var email: String = ""
-    var password: String = ""
-    var phone: String = ""
-    var gender: String = ""
+    private var id: Int = 0
+    private var firstName: String = ""
+    private var lastName: String = ""
+    private var email: String = ""
+    private var password: String = ""
+    private var phone: String = ""
+    private var gender: String = ""
     
     constructor()
     
@@ -29,7 +29,66 @@ class User {
         this.gender = gender
     }
     
-    fun setUserData(
+    // Getter methods
+    public fun getId(): Int {
+        return id
+    }
+    
+    public fun getFirstName(): String {
+        return firstName
+    }
+    
+    public fun getLastName(): String {
+        return lastName
+    }
+    
+    public fun getEmail(): String {
+        return email
+    }
+    
+    public fun getPassword(): String {
+        return password
+    }
+    
+    public fun getPhone(): String {
+        return phone
+    }
+    
+    public fun getGender(): String {
+        return gender
+    }
+    
+    // Setter methods
+    public fun setId(id: Int) {
+        this.id = id
+    }
+    
+    public fun setFirstName(firstName: String) {
+        this.firstName = firstName
+    }
+    
+    public fun setLastName(lastName: String) {
+        this.lastName = lastName
+    }
+    
+    public fun setEmail(email: String) {
+        this.email = email
+    }
+    
+    public fun setPassword(password: String) {
+        this.password = password
+    }
+    
+    public fun setPhone(phone: String) {
+        this.phone = phone
+    }
+    
+    public fun setGender(gender: String) {
+        this.gender = gender
+    }
+    
+    // Utility methods
+    public fun setUserData(
         id: Int,
         firstName: String,
         lastName: String,
@@ -47,25 +106,25 @@ class User {
         this.gender = gender
     }
     
-    fun getFullName(): String {
+    public fun getFullName(): String {
         return "$firstName $lastName"
     }
     
-    fun isValidEmail(): Boolean {
+    public fun isValidEmail(): Boolean {
         return email.contains("@") && email.contains(".")
     }
     
-    fun isValidPassword(): Boolean {
+    public fun isValidPassword(): Boolean {
         return password.length >= 6
     }
     
-    fun updateProfile(newFirstName: String, newLastName: String, newPhone: String) {
+    public fun updateProfile(newFirstName: String, newLastName: String, newPhone: String) {
         this.firstName = newFirstName
         this.lastName = newLastName
         this.phone = newPhone
     }
     
-    fun changePassword(newPassword: String) {
+    public fun changePassword(newPassword: String) {
         this.password = newPassword
     }
     

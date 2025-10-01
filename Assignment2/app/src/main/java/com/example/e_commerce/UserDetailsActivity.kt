@@ -60,7 +60,7 @@ class UserDetailsActivity : AppCompatActivity() {
         
         btnLogout.setOnClickListener {
             val currentUser = UserManager.getCurrentUser()
-            Toast.makeText(this, "Logging out ${currentUser?.firstName ?: "User"}...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Logging out ${currentUser?.getFirstName() ?: "User"}...", Toast.LENGTH_SHORT).show()
             
             UserManager.logout()
             
@@ -113,12 +113,12 @@ class UserDetailsActivity : AppCompatActivity() {
         val currentUser = UserManager.getCurrentUser()
         
         if (currentUser != null) {
-            tvWelcome.text = "Welcome, ${currentUser.firstName}!"
+            tvWelcome.text = "Welcome, ${currentUser.getFirstName()}!"
             tvUserInfo.text = """
-                Name: ${currentUser.firstName} ${currentUser.lastName}
-                Email: ${currentUser.email}
-                Phone: ${currentUser.phone}
-                Gender: ${currentUser.gender}
+                Name: ${currentUser.getFirstName()} ${currentUser.getLastName()}
+                Email: ${currentUser.getEmail()}
+                Phone: ${currentUser.getPhone()}
+                Gender: ${currentUser.getGender()}
             """.trimIndent()
         } else {
             tvWelcome.text = "Welcome, User!"
@@ -144,9 +144,9 @@ class UserDetailsActivity : AppCompatActivity() {
         if (currentUser != null) {
             val credentials = """
                 Your Credentials:
-                Email: ${currentUser.email}
-                Password: ${currentUser.password}
-                ID: ${currentUser.id}
+                Email: ${currentUser.getEmail()}
+                Password: ${currentUser.getPassword()}
+                ID: ${currentUser.getId()}
                 
                 User toString():
                 ${currentUser.toString()}
@@ -162,7 +162,7 @@ class UserDetailsActivity : AppCompatActivity() {
         val allUsers = UserManager.getAllUsers()
         if (allUsers.isNotEmpty()) {
             val userList = allUsers.joinToString("\n") { user ->
-                "${user.firstName} ${user.lastName} (${user.email})"
+                "${user.getFirstName()} ${user.getLastName()} (${user.getEmail()})"
             }
             
             val message = "Registered Users:\n$userList"
@@ -176,8 +176,8 @@ class UserDetailsActivity : AppCompatActivity() {
         val currentUser = UserManager.getCurrentUser()
         if (currentUser != null) {
             currentUser.updateProfile(
-                newFirstName = currentUser.firstName + " (Updated)",
-                newLastName = currentUser.lastName,
+                newFirstName = currentUser.getFirstName() + " (Updated)",
+                newLastName = currentUser.getLastName(),
                 newPhone = "+1234567890"
             )
             

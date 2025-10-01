@@ -86,7 +86,7 @@ class LoginActivity : AppCompatActivity() {
         val user = UserManager.authenticateUser(email, password)
         
         if (user != null) {
-            Toast.makeText(this, "Login successful! Welcome ${user.firstName}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Login successful! Welcome ${user.getFirstName()}", Toast.LENGTH_SHORT).show()
             startActivity(Intent(this, UserDetailsActivity::class.java))
             finish()
         } else {
