@@ -55,8 +55,7 @@ class UserDetailsActivity : AppCompatActivity() {
     
     private fun setupClickListeners() {
         btnEditProfile.setOnClickListener {
-            Toast.makeText(this, "Edit Profile clicked", Toast.LENGTH_SHORT).show()
-            startActivity(Intent(this, SignUpActivity::class.java))
+            updateUserProfile()
         }
         
         btnLogout.setOnClickListener {
@@ -167,6 +166,26 @@ class UserDetailsActivity : AppCompatActivity() {
             Toast.makeText(this, message, Toast.LENGTH_LONG).show()
         } else {
             Toast.makeText(this, "No users registered", Toast.LENGTH_SHORT).show()
+        }
+    }
+    
+    private fun updateUserProfile() {
+        val currentUser = UserManager.getCurrentUser()
+        if (currentUser != null) {
+            val updatedUser = currentUser.copy(
+                firstName = currentUser.firstName + " (Updated)",
+                phone = "+1234567890"
+            )
+            
+            val success = UserManager.updateUser(updatedUser)
+            if (success) {
+                Toast.makeText(this, "Profile updated successfully!", Toast.LENGTH_SHORT).show()
+                loadUserData()
+            } else {
+                Toast.makeText(this, "Failed to update profile", Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            Toast.makeText(this, "No user logged in", Toast.LENGTH_SHORT).show()
         }
     }
 }
