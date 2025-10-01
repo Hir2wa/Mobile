@@ -132,8 +132,7 @@ class SignUpActivity : AppCompatActivity() {
         val phone = etPhone.text.toString().trim()
         val gender = if (rbMale.isChecked) "Male" else "Female"
         
-        val newUser = User(
-            id = UserManager.getNextUserId(),
+        val newUser = UserManager.createUser(
             firstName = firstName,
             lastName = lastName,
             email = email,

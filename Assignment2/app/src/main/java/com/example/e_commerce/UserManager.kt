@@ -1,5 +1,7 @@
 package com.example.e_commerce
 
+import com.example.e_commerce.model.User
+
 object UserManager {
     private val users = mutableListOf<User>()
     private var currentUser: User? = null
@@ -14,6 +16,25 @@ object UserManager {
         }
         users.add(user)
         return true
+    }
+    
+    fun createUser(
+        firstName: String,
+        lastName: String,
+        email: String,
+        password: String,
+        phone: String,
+        gender: String
+    ): User {
+        return User.create(
+            id = getNextUserId(),
+            firstName = firstName,
+            lastName = lastName,
+            email = email,
+            password = password,
+            phone = phone,
+            gender = gender
+        )
     }
 
     fun authenticateUser(email: String, password: String): User? {
